@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Cursos Platzi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 min-h-screen p-4 md:p-8">
+
+    <header class="mb-8 max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 flex items-center gap-2">
+            <i data-lucide="book-open" class="text-green-500"></i> Mi Platzi Tracker
+        </h1>
+    </header>
+
+    <main class="max-w-6xl mx-auto">
+        <!-- New Course Section -->
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 mb-8">
+            <h2 class="text-xl font-semibold mb-4">Registrar Nuevo Curso</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input id="courseTitle" class="p-3 border rounded-lg" placeholder="Título del curso">
+                <input id="courseTeacher" class="p-3 border rounded-lg" placeholder="Profesor">
+                <button onclick="addCourse()" class="md:col-span-2 bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition">Guardar Nuevo Curso</button>
+            </div>
+        </section>
+
+        <!-- Courses List -->
+        <div id="coursesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
