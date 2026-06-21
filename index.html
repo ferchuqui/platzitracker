@@ -4,33 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestor de Cursos Platzi</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23198754%22>*</text></svg>">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-gray-50 min-h-screen p-4 md:p-8">
+<body>
 
-    <header class="mb-8 max-w-6xl mx-auto">
-        <h1 class="text-3xl font-bold text-gray-900 flex items-center gap-2">
-            <i data-lucide="book-open" class="text-green-500"></i> Mi Platzi Tracker
-        </h1>
-    </header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i data-lucide="book-open" class="text-success"></i> Mi Platzi Tracker
+            </a>
+            <div class="d-flex gap-2">
+                <button onclick="exportData()" class="btn btn-outline-secondary btn-sm"><i data-lucide="download"></i> Exportar</button>
+                <label class="btn btn-primary btn-sm">
+                    <i data-lucide="upload"></i> Importar
+                    <input type="file" id="importFile" class="d-none" accept=".json" onchange="importData(event)">
+                </label>
+            </div>
+        </div>
+    </nav>
 
-    <main class="max-w-6xl mx-auto">
-        <!-- New Course Section -->
-        <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 mb-8">
-            <h2 class="text-xl font-semibold mb-4">Registrar Nuevo Curso</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <input id="courseTitle" class="p-3 border rounded-lg" placeholder="Título del curso">
-                <input id="courseTeacher" class="p-3 border rounded-lg" placeholder="Profesor">
-                <button onclick="addCourse()" class="md:col-span-2 bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition">Guardar Nuevo Curso</button>
+    <main class="container">
+        <!-- Formulario Nuevo Curso -->
+        <section class="card p-4 mb-5 border-0 shadow-sm rounded-4">
+            <h2 class="h5 mb-3">Registrar Nuevo Curso</h2>
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <input id="courseTitle" class="form-control" placeholder="Título del curso">
+                </div>
+                <div class="col-md-5">
+                    <input id="courseTeacher" class="form-control" placeholder="Profesor">
+                </div>
+                <div class="col-md-2">
+                    <button onclick="addCourse()" class="btn btn-success w-100">Guardar</button>
+                </div>
             </div>
         </section>
 
-        <!-- Courses List -->
-        <div id="coursesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <!-- Contenedor Cursos -->
+        <div id="coursesContainer" class="row g-4"></div>
     </main>
 
-    <script src="script.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

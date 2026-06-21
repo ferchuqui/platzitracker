@@ -1,0 +1,5 @@
+body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.card-custom { border-radius: 1rem; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.border-green { border-left: 5px solid #198754; }
+.border-yellow { border-left: 5px solid #ffc107; }
+.chapter-note { background: #f1f3f5; font-size: 0.85rem; padding: 0.5rem; border-radius: 0.5rem; }
